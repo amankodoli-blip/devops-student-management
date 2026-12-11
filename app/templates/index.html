@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudentHub | Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('home') }}">Student<span>Hub</span></a>
+    <nav>
+      <a class="active" href="{{ url_for('home') }}"><b>▦</b> Dashboard</a>
+      <a href="#students"><b>◉</b> Students</a>
+      <a href="/health"><b>✓</b> Health</a>
+      <a href="/metrics"><b>⌁</b> Metrics</a>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Academic workspace</p>
+        <h1>Student Dashboard</h1>
+      </div>
+      <button class="primary" id="openAdd">+ Add Student</button>
+    </header>
+    <section class="stats">
+      <article><p>Total Students</p><strong>{{ total }}</strong><span>Registered records</span></article>
+      <article><p>Courses</p><strong>{{ courses }}</strong><span>Active disciplines</span></article>
+      <article><p>System Status</p><strong class="status">● Healthy</strong><span>Database connected</span></article>
+    </section>
+    <section class="panel" id="students">
+      <div class="panel-head">
+        <div><p class="eyebrow">Directory</p><h2>Students</h2></div>
+        <form class="search" action="{{ url_for('home') }}" method="get">
+          <input name="q" value="{{ search }}" placeholder="Search name, course or email">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Student</th><th>Course</th><th>Year</th><th>Email</th><th></th></tr></thead>
+          <tbody>
+          {% for student in students %}
+            <tr>
+              <td><span class="avatar">{{ student.name[0] | upper }}</span><strong>{{ student.name }}</strong></td>
+              <td>{{ student.course }}</td>
+              <td><span class="year">Year {{ student.year }}</span></td>
+              <td>{{ student.email }}</td>
+              <td class="actions">
+                <button class="icon edit" data-id="{{ student.id }}" data-name="{{ student.name }}"
+                  data-course="{{ student.course }}" data-email="{{ student.email }}" data-year="{{ student.year }}">Edit</button>
+                <form method="post" action="{{ url_for('delete_student', student_id=student.id) }}"
+                  onsubmit="return confirm('Delete this student?')">
+                  <button class="icon delete" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5" class="empty">No students found.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <dialog id="studentDialog">
+    <form method="post" id="studentForm">
+      <button type="button" class="close" id="closeDialog">×</button>
+      <p class="eyebrow">Student record</p>
+      <h2 id="dialogTitle">Add Student</h2>
+      <label>Full name<input name="name" required></label>
+      <label>Course<input name="course" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Year<input name="year" type="number" min="1" max="8" required></label>
+      <button class="primary wide" type="submit">Save Student</button>
+    </form>
+  </dialog>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
