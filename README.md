@@ -25,6 +25,9 @@ App: http://localhost:5000 | Prometheus: http://localhost:9090
 In Grafana, add a Prometheus data source URL: http://prometheus:9090.
 Use query `flask_http_request_total` in a dashboard panel.
 
+Grafana is provisioned automatically with a Prometheus datasource and a
+Student Management dashboard.
+
 ## GitHub
 ```powershell
 git init

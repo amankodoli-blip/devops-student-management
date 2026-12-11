@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <rect width="1100" height="520" fill="#f7f9fc"/>
+  <g font-family="Segoe UI, Arial" text-anchor="middle">
+    <rect x="40" y="210" width="150" height="100" rx="12" fill="#ffffff" stroke="#3d67f1" stroke-width="3"/>
+    <text x="115" y="255" font-size="20" font-weight="700">Developer</text><text x="115" y="285" font-size="16">Git / VS Code</text>
+    <rect x="260" y="210" width="150" height="100" rx="12" fill="#ffffff" stroke="#3d67f1" stroke-width="3"/>
+    <text x="335" y="255" font-size="20" font-weight="700">GitHub</text><text x="335" y="285" font-size="16">Source Control</text>
+    <rect x="480" y="210" width="150" height="100" rx="12" fill="#ffffff" stroke="#3d67f1" stroke-width="3"/>
+    <text x="555" y="255" font-size="20" font-weight="700">Jenkins</text><text x="555" y="285" font-size="16">Test + Build</text>
+    <rect x="700" y="210" width="150" height="100" rx="12" fill="#ffffff" stroke="#3d67f1" stroke-width="3"/>
+    <text x="775" y="255" font-size="20" font-weight="700">Docker</text><text x="775" y="285" font-size="16">Container</text>
+    <rect x="920" y="210" width="150" height="100" rx="12" fill="#ffffff" stroke="#3d67f1" stroke-width="3"/>
+    <text x="995" y="255" font-size="20" font-weight="700">AWS EC2</text><text x="995" y="285" font-size="16">Deployment</text>
+    <rect x="700" y="390" width="150" height="80" rx="12" fill="#ffffff" stroke="#15966b" stroke-width="3"/>
+    <text x="775" y="425" font-size="18" font-weight="700">Prometheus</text><text x="775" y="452" font-size="14">Metrics</text>
+    <rect x="920" y="390" width="150" height="80" rx="12" fill="#ffffff" stroke="#15966b" stroke-width="3"/>
+    <text x="995" y="425" font-size="18" font-weight="700">Grafana</text><text x="995" y="452" font-size="14">Dashboard</text>
+    <g stroke="#738097" stroke-width="4" fill="none" marker-end="url(#arrow)">
+      <path d="M190 260 H260"/><path d="M410 260 H480"/><path d="M630 260 H700"/><path d="M850 260 H920"/>
+      <path d="M775 310 V390"/><path d="M850 430 H920"/>
+    </g>
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#738097"/></marker></defs>
+  </g>
+</svg>
